@@ -30,7 +30,7 @@
 
   <header class="header">
     <div class="container header-inner">
-      <a href="index.php" class="logo" aria-label="Yoga and Peace Home">
+      <a href="/" class="logo" aria-label="Yoga and Peace Home">
         <img src="images/logo-main.png" alt="Yoga and Peace Logo" width="48" height="48">
         <span>Yoga and Peace</span>
       </a>
@@ -41,7 +41,7 @@
       </button>
       <nav class="nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="index.php">Home</a></li>
+          <li><a href="/">Home</a></li>
           <li><a href="about.php">About</a></li>
           <li><a href="plans.php">Plans</a></li>
           <li><a href="contact.php">Contact</a></li>
@@ -169,7 +169,7 @@
         <div>
           <h4>Explore</h4>
           <ul class="footer-links">
-            <li><a href="index.php">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href="about.php">About Us</a></li>
             <li><a href="plans.php">Plans &amp; Pricing</a></li>
             <li><a href="contact.php">Contact</a></li>
