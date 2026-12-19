@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Click Button</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    #autoBtn {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    #autoBtn:hover {
+      background-color: #0056b3;
+    }
+
+    /* This class will be added via JS to show visual feedback */
+    .clicked {
+      transform: scale(0.95);
+      background-color: #28a745 !important; /* Green */
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="autoBtn">Wait for auto-click...</button>
+  <p id="status">Button has not been clicked yet.</p>
+
+  <script>
+    // 1. Get references to the HTML elements
+    const button = document.getElementById('autoBtn');
+    const statusText = document.getElementById('status');
+
+    // 2. Define what happens when the button is clicked
+    function handleButtonClick() {
+      statusText.textContent = "✅ The button was clicked!";
+      
+      // Add a visual effect to prove it was clicked
+      button.classList.add('clicked');
+      button.textContent = "Clicked!";
+    }
+
+    // 3. Attach the click event listener to the button
+    button.addEventListener('click', handleButtonClick);
+
+    // 4. Set a timer to auto-click the button after 3 seconds (3000 milliseconds)
+    const autoClickTimer = setTimeout(() => {
+      button.click(); // This programmatically triggers the click event
+    }, 3000);
+
+    // OPTIONAL: If the user clicks the button manually before the timer ends, 
+    // cancel the auto-click timer to prevent it from clicking twice.
+    button.addEventListener('click', () => {
+      clearTimeout(autoClickTimer);
+    }, { once: true }); // { once: true } ensures this cleanup only runs once
+  </script>
+
+</body>
+</html>
